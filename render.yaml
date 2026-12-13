@@ -10,7 +10,7 @@ services:
     dockerContext: ./fieldops-backend/backend
     healthCheckPath: /api/v1/health/live
     # Loads the demo accounts on first start; skipped once they exist.
-       dockerCommand: node -r ./dist/database/seeds/seed.js dist/main.js
+    dockerCommand: node -r ./dist/database/seeds/seed.js dist/main.js
     envVars:
       - key: NODE_ENV
         value: production
