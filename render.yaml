@@ -1,13 +1,14 @@
 # FieldOps API on Render (free plans, for testing and demos).
 # Put this file at the ROOT of the Interventions repository.
 services:
-  - type: web
+  - type: web0
     name: fieldops-api
     runtime: docker
     plan: free
     region: frankfurt
     dockerfilePath: ./fieldops-backend/backend/Dockerfile
     dockerContext: ./fieldops-backend/backend
+    dockerCommand: sh -c "node dist/database/seeds/seed.js && node dist/main.js"
     healthCheckPath: /api/v1/health/live
     envVars:
       - key: NODE_ENV
